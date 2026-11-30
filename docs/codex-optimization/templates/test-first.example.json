@@ -1,0 +1,8 @@
+{
+  "spec_paths": ["docs/specs/baseline.md"],
+  "test_paths": ["harness/acceptance/REPLACE.test.mjs"],
+  "support_paths": [],
+  "command": ["node", "--test", "harness/acceptance/REPLACE.test.mjs"],
+  "red_exit_codes": [1],
+  "red_pattern": "AssertionError.*AC-REPLACE"
+}

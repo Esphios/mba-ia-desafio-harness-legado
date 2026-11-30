@@ -1,0 +1,9 @@
+# Gates planejados (não implementados)
+W0 verificou engines/peers via registro npm e documentação primária; versões e limites em [decisões](specs/w0-decisions.md). Não há prova de sensibilidade ou gates GREEN: esse trabalho é W1 e o kit integral depende da limpeza W4. G1/G3 do original foram executados como caracterização, sem implementar o orquestrador.
+G1 tsc; G2 ESLint/typescript-eslint (zero warnings); G3 Vitest; G4/G6/G7/G8 análise de dependências com resolução TypeScript e type-only; G5 análise AST; G9 dependency-cruiser ou equivalente; G10 Knip ou equivalente. Validar versões, regras e sensibilidade em W0/W1. Sem exclusões de src, sem supressões, sem regex limitada aos nomes do kit. Import dinâmico/reexport/require e aliases devem ser avaliados conforme semântica da regra.
+
+G11: proibir eslint-disable, @ts-ignore, @ts-expect-error e @ts-nocheck (automatiza exigência já existente, não conta como uma das duas adicionais).
+G12: proibir endereços locais fixos e caminhos absolutos de armazenamento específicos do ambiente fora da configuração. Motivo: fallback localhost:4000 e /tmp/balcao/uploads. Delimitar AST e exceções sem enfraquecer requisito de isolamento.
+G13: proibir repositories de importar services/http. Motivo: prevenir inversão de dependência e ciclos durante extração de lógica de rotas. Regra preventiva, não afirmar violação existente sem evidência.
+
+Cada regra própria terá exemplo versionado fora de src, aplicado só durante teste; exemplos e ferramentas finais são entregáveis W1/W5. O orquestrador roda tudo, agrega ID + caminho (e dependência quando aplicável), retorna não zero se qualquer falha/erro de infraestrutura. Testar mutações alternativas além do kit oficial, incluindo arquivos novos e imports de tipo. Comando oficial previsto ./scripts/gates.sh ainda não existe.

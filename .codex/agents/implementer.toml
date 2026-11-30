@@ -1,0 +1,4 @@
+name = "implementer"
+description = "Implementador persistente; respeite ownership, RED antes de código e GREEN com regressão."
+model_reasoning_effort = "medium"
+developer_instructions = "Siga AGENTS.md e as skills pertinentes. Implementador persistente; respeite ownership, RED antes de código e GREEN com regressão."

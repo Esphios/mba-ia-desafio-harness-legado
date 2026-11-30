@@ -1,0 +1,21 @@
+# Balcão: instruções para agentes
+- Fonte normativa: `ENUNCIADO.md`; nunca reduza critérios nem altere o contrato HTTP.
+- Estado e próxima tarefa: `state/project-state.json`; plano: `docs/specs/execution-plan.md`.
+- Baseline, requisitos e testes: `docs/specs/baseline.md` e `docs/specs/requirements-matrix.md`.
+- Arquitetura: `docs/architecture.md`; regras: `docs/gates.md`; incidentes: `docs/incidents.md`.
+- Enquanto W0 estiver bloqueada, apenas caracterização, documentação e preparação de testes; não refatore.
+- Ambiente original em W0: siga `README.md` em uma cópia descartável, com portas livres; não mate processos alheios.
+- Unitários originais: `cd api && npm ci && npm test` (gere Prisma se necessário, conforme baseline).
+- Caixa-preta: `cd blackbox && npm ci && API_URL=http://localhost:4000 npm test` com API e worker ativos.
+- Os comandos finais de subida, descida e gates serão registrados aqui somente após implementação e verificação.
+- Seed: admin `admin@balcao.dev` / `Admin@123`; agente `agente@balcao.dev` / `Agente@123`; cliente `cliente@balcao.dev` / `Cliente@123`.
+- HTTP não importa Prisma/repositórios; serviços não importam Express, Multer ou HTTP; configuração de ambiente só em config.
+- OpenAI somente em integrations; web não importa API; sem ciclos, código morto, any explícito ou supressões.
+- Preserve entradas fixas, stack, worker separado e IA fake por padrão; não crie features, CI ou deploy.
+- RPI + SDD aprovados antes de RED; testes de aceite congelados antes de implementação; GREEN e regressão obrigatórios.
+- Use skills pertinentes em `.agents/skills/`; leia apenas contexto necessário à tarefa.
+- Gate test-first: `python3 scripts/codex_opt_test_gate.py --help`; detalhes em `docs/codex-optimization/RETOMADA.md`.
+- Não invente RED, PASS, incidentes ou evidências; registre SHA, comandos, logs e bloqueios.
+- Um implementador persistente por unidade coesa; avaliação independente em outro contexto; máximo três agentes simultâneos.
+- Coordenador controla estado e merge; não delegue recursivamente; não avance wave sem validação e autorização exigidas.
+- Não faça push sem autorização, não publique segredos e não altere blackbox oficial para acomodar implementação.
