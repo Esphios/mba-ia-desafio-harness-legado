@@ -1,0 +1,13 @@
+diff --git a/api/src/services/harness-layer-example-contract.ts b/api/src/services/harness-layer-example-contract.ts
+new file mode 100644
+--- /dev/null
++++ b/api/src/services/harness-layer-example-contract.ts
+@@ -0,0 +1 @@
++export interface HarnessLayerExample { value: number }
+diff --git a/api/src/repositories/harness-layer-example-storage.ts b/api/src/repositories/harness-layer-example-storage.ts
+new file mode 100644
+--- /dev/null
++++ b/api/src/repositories/harness-layer-example-storage.ts
+@@ -0,0 +1,2 @@
++import type { HarnessLayerExample } from '../services/harness-layer-example-contract'
++export type HarnessWrongDirection = HarnessLayerExample

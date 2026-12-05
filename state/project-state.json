@@ -37,23 +37,124 @@
       "scope": "W0; does not authorize W1"
     }
   },
-  "current_wave": "W1",
-  "next_task": "W1-01: spec and independently reviewed acceptance tests; freeze before RED",
+  "current_wave": "W2",
+  "next_task": "W2-01: reviewed runtime RPI/SDD and acceptance freeze; then RED and isolated up/down/seed implementation",
   "waves": {
     "W0": "complete",
-    "W1": "in_progress",
-    "W2": "blocked",
+    "W1": "complete",
+    "W2": "ready",
     "W3": "blocked",
     "W4": "blocked",
     "W5": "blocked",
     "W6": "blocked"
   },
-  "incidents": 6,
+  "incidents": 8,
   "runtime_validation": "original_and_upstream_passed; cleanup_complete; future_waves_unverified",
   "test_first_readiness": {
     "characterization": "executable_green",
     "gate_cli": "available",
-    "acceptance_cycles": "awaiting_unit_spec_review_freeze_after_approval",
-    "red_green_executed": false
+    "acceptance_cycles": "W1_spec_and_acceptance_reviewed_and_frozen",
+    "red_green_executed": true
+  },
+  "units": {
+    "W1": {
+      "base_sha": "d6ffa9831cf10b3ddadaa4e6de2c2fc2cb515bcf",
+      "tests_sha": "01ad3df2735fdd55a70ef1254d45ab22b0156b74",
+      "status": "complete",
+      "test_review": "pass",
+      "review_evidence": "../balcao-w1-evidence-20261130/review/01ad3df-test-review.txt",
+      "frozen_sha256": {
+        "docs/specs/w1-harness.md": "a43e11d86ad19c30896c51bd07f227dc29901cd45406c64035aefceea9c279c9",
+        "harness/acceptance/w1-gates.test.mjs": "d04b4d32f498b7ea3cdb1541f7b4d2f23e13eb6966c45899befa946a8ce8250e",
+        "harness/acceptance/w1-fixtures.mjs": "83a476ed82064a2bdf504b1ff6cf6aad4b12ade5483a311e414fab38869b9359",
+        "harness/acceptance/w1-cycle.json": "ae9fa3273b3d71c7c54c4a80bc23ad6e52a0d7e8eaf16487339da0f2dd229b4d"
+      },
+      "approval_basis": "User approved technical baseline/execution plan in message Aprovado. Prossiga.; coordinator verifies derived W1 criteria without changing them",
+      "owner": "w1_implementer",
+      "worktree": "../balcao-w1-native",
+      "branch": "wave/w1-harness-native",
+      "candidate_sha": "113e1bdfc79d59f64e9ec81a6e002f6a8edf71c2",
+      "red_evidence": "../balcao-w1-evidence-20261130/cycle-01/red.json",
+      "green_evidence": "../balcao-w1-evidence-20261130/cycle-01/green.json",
+      "independent_approval": "pass",
+      "blocking_findings": [],
+      "supplementary_cycle": {
+        "base_sha": "8495e2ed0ebe1e81baa7c0aac76a9add055ee1f4",
+        "tests_sha": "3abb58360938bff77355047a97aa85fbdefec4dc",
+        "status": "red_green_verify_passed_g4_g5_g6_g7",
+        "frozen_sha256": {
+          "docs/specs/w1-corrections-20261205.md": "26a27dd8692079b104544bcf26b20d10fea30af4f64b64e375df25e9ec2a65da",
+          "harness/acceptance/w1-corrections.test.mjs": "3388d97b405bb005809b2aecbef4df61e9b7c461b3671424b63c2ab8da62084d",
+          "harness/acceptance/w1-corrections-cycle.json": "2a9ca31a8bb073797f65eb513167025e4570b8e5799e8a194c6a2f28a6ad321e"
+        },
+        "review": "../balcao-w1-evidence-20261130/recovery-20261205/review/3abb583-test-review.txt",
+        "approval_basis": "User explicitly authorized supplementary reviewed test-first corrections on 2026-12-05",
+        "candidate_sha": "8ba211e6fe7fc047d0507b98166d7222bc8c4d6f",
+        "evidence": "../balcao-w1-evidence-20261130/recovery-20261205/cycle-corrections",
+        "independent_tests": "12 passed",
+        "frozen_regression": "56 passed",
+        "original_units": "33 passed"
+      },
+      "candidate_review": "../balcao-w1-evidence-20261130/recovery-20261205/review-final-113e1bd/113e1bd-review.txt",
+      "g11_cycle": {
+        "base_sha": "36de452eaa2ebf8d4e3874907adea4da05f7b018",
+        "tests_sha": "b4c58a9742565ca816af778965548ff00e2daedf",
+        "status": "red_green_verify_and_independent_pass",
+        "frozen_sha256": {
+          "docs/specs/w1-g11-20261205.md": "7d512c21024ad8283a5857a403a652155986c4f03ad9b53d9abe95cbac765177",
+          "harness/acceptance/w1-g11.test.mjs": "a4da5d5d50c88c6c3e7612c8206489dd79fb0096f36e4c9bd32109c9228f2017",
+          "harness/acceptance/w1-g11-cycle.json": "4835b0b186d5ea1d68ef09dc7ce93a02b610e28d726f0bb265403720ef639044"
+        },
+        "review": "../balcao-w1-evidence-20261130/recovery-20261205/review-g11-tests/b4c58a9-review.txt",
+        "approval_basis": "Existing G11 acceptance and user autonomous continuation; supplementary tests independently reviewed",
+        "candidate_sha": "113e1bdfc79d59f64e9ec81a6e002f6a8edf71c2",
+        "evidence": "../balcao-w1-evidence-20261130/recovery-20261205/cycle-g11"
+      },
+      "integration_sha": "b5a7c11446131484bbb1c79eab92d1bd2545cb91",
+      "post_merge": {
+        "sha": "b5a7c11446131484bbb1c79eab92d1bd2545cb91",
+        "canonical": "84 passed; 0 failed/skipped",
+        "original_unit": "33 passed",
+        "legacy_gate": "exit1; expected inherited violations; no infrastructure failure",
+        "protected_diff": "unchanged",
+        "evidence": "../balcao-w1-evidence-20261130/recovery-20261205/post-merge"
+      }
+    }
+  },
+  "storage_policy": {
+    "initial_measurement_date": "2026-12-05",
+    "initial_measurements": [
+      "../balcao-w1-evidence-20261130/recovery-20261205/storage-initial.json",
+      "../balcao-w1-evidence-20261130/recovery-20261205/linux-inventory.log"
+    ],
+    "max_additional_persistent_bytes": 10737418240,
+    "investigate_wave_delta_bytes": 2147483648,
+    "measure_at": "startup and wave boundaries",
+    "on_budget_exceeded": "stop nonessential image builds and environment duplication",
+    "docker_inventory_before_provisioning": "docker system df -v",
+    "preserve": "required evidence/commits; remove owned disposable fixtures only after preservation",
+    "report": "docs/storage-budget.md",
+    "last_measurement": "../balcao-w1-evidence-20261130/recovery-20261205/storage-after-runtime-restore.log",
+    "virtual_disk_checkpoint": {
+      "scope": "Ubuntu ext4.vhdx; first physical-file observation after restore, earlier physical size unknown",
+      "bytes": 6338641920,
+      "no_compaction_reset_unregister_authorized": true
+    },
+    "cleanup_blocked": "Automatic approval review rejected removal of old dependency backups; retained and counted",
+    "w1_boundary": {
+      "windows_logical_bytes": 545727433,
+      "windows_growth_bytes": 7783991,
+      "linux_filesystem_used_bytes": 5186629632,
+      "linux_used_growth_bytes": 1591214080,
+      "ubuntu_vhd_file_bytes": 6517948416,
+      "vhd_growth_since_first_observation_bytes": 179306496,
+      "docker_images_containers_volumes_cache": "empty",
+      "evidence": "../balcao-w1-evidence-20261130/recovery-20261205/post-merge/storage.log"
+    }
+  },
+  "continuation_authorization": {
+    "date": "2026-12-05",
+    "source": "user_message",
+    "scope": "Correct W1, independent approval/integration/regression; continue autonomously W2-W6 under approved baseline and storage budgets; no repeated W0"
   }
 }

@@ -1,0 +1,9 @@
+{
+  "spec_paths": ["docs/specs/w1-harness.md"],
+  "test_paths": ["harness/acceptance/w1-gates.test.mjs"],
+  "support_paths": ["harness/acceptance/w1-fixtures.mjs"],
+  "command": ["node", "--test", "harness/acceptance/w1-gates.test.mjs"],
+  "red_exit_codes": [1],
+  "red_pattern": "W1-H01: scripts/gates\\.sh must provide the required gate command",
+  "timeout_seconds": 1000
+}

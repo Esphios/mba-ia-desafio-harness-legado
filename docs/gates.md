@@ -1,9 +1,38 @@
-# Gates planejados (não implementados)
-W0 verificou engines/peers via registro npm e documentação primária; versões e limites em [decisões](specs/w0-decisions.md). Não há prova de sensibilidade ou gates GREEN: esse trabalho é W1 e o kit integral depende da limpeza W4. G1/G3 do original foram executados como caracterização, sem implementar o orquestrador.
-G1 tsc; G2 ESLint/typescript-eslint (zero warnings); G3 Vitest; G4/G6/G7/G8 análise de dependências com resolução TypeScript e type-only; G5 análise AST; G9 dependency-cruiser ou equivalente; G10 Knip ou equivalente. Validar versões, regras e sensibilidade em W0/W1. Sem exclusões de src, sem supressões, sem regex limitada aos nomes do kit. Import dinâmico/reexport/require e aliases devem ser avaliados conforme semântica da regra.
+# Gates do harness
+W1 implementa o comando abaixo; as violações herdadas da aplicação ainda o fazem terminar com exit não zero. A prova de sensibilidade usa fixtures limpas, sem mascarar o legado. Resultados por SHA ficam no checkpoint do coordenador e nos logs externos; [decisões e limites da implementação](specs/w1-implementation.md).
 
-G11: proibir eslint-disable, @ts-ignore, @ts-expect-error e @ts-nocheck (automatiza exigência já existente, não conta como uma das duas adicionais).
-G12: proibir endereços locais fixos e caminhos absolutos de armazenamento específicos do ambiente fora da configuração. Motivo: fallback localhost:4000 e /tmp/balcao/uploads. Delimitar AST e exceções sem enfraquecer requisito de isolamento.
-G13: proibir repositories de importar services/http. Motivo: prevenir inversão de dependência e ciclos durante extração de lógica de rotas. Regra preventiva, não afirmar violação existente sem evidência.
+Preparação das ferramentas, a partir da raiz (Node >=22.13, Docker não necessário para unitários):
 
-Cada regra própria terá exemplo versionado fora de src, aplicado só durante teste; exemplos e ferramentas finais são entregáveis W1/W5. O orquestrador roda tudo, agrega ID + caminho (e dependência quando aplicável), retorna não zero se qualquer falha/erro de infraestrutura. Testar mutações alternativas além do kit oficial, incluindo arquivos novos e imports de tipo. Comando oficial previsto ./scripts/gates.sh ainda não existe.
+```bash
+npm ci
+npm ci --prefix api
+npm ci --prefix web
+cd api && npx prisma generate
+cd ..
+bash scripts/gates.sh
+npm run test:harness
+```
+
+`test:harness` executa em série as três suítes explícitas: aceite original, correções de fronteiras/ambiente e contexto lexical de G11. Assim os suplementos permanecem regressão obrigatória com menor concorrência de ferramentas. A caracterização HTTP W0 tem [comando próprio](../harness/acceptance/README.md) e exige API_URL apontando para a API ativa.
+
+G1 TypeScript; G2 ESLint/typescript-eslint, zero warnings; G3 Vitest; G4–G9 análise AST/resolução Compiler API e ciclos Tarjan; G10 Knip, incluindo tipos/exports das entradas; G11 comentários de supressão; G12 endereços/storage locais fora config; G13 repository não depende de services/http. Regras G1–G10 preservam IDs e critérios do ENUNCIADO.md. G11 não conta entre as duas regras próprias.
+
+Uma linha final por violação no formato `G4 api/src/http/arquivo.ts`; dependência inclui nome, por exemplo `G10 api/package.json lodash`. Tudo é executado mesmo após falha. `--root <caminho absoluto>` usa a mesma semântica para uma árvore API/web descartável; não é modo reduzido. Não são aceitos parâmetros que desliguem regras.
+
+Exemplos próprios versionados (usar checkout descartável, com ferramentas instaladas e árvore limpa):
+
+```bash
+git apply harness/examples/G12.patch
+bash scripts/gates.sh
+# Confirmar G12 api/src/services/harness-fixed-address-example.ts na lista final.
+git apply -R harness/examples/G12.patch
+git apply harness/examples/G13.patch
+bash scripts/gates.sh
+# Confirmar G13 api/src/repositories/harness-layer-example-storage.ts na lista final.
+git apply -R harness/examples/G13.patch
+```
+
+O exemplo G12 protege isolamento contra URL local fixa; G13 protege direção de camadas durante extração de lógica HTTP. Exemplos podem também disparar G10 por arquivos órfãos; verificar ID e arquivo esperados, não apenas exit não zero. Nunca aplicar exemplos sobre arquivos de mesmo nome já existentes ou manter a mutação no candidato.
+
+## Histórico da proposta W0
+W0 verificou engines/peers via registro npm e documentação primária; propostas originais em [decisões](specs/w0-decisions.md). W1 concretizou essas decisões sem reduzir critérios. O kit integral na aplicação depende da limpeza W4; uma fixture limpa prova sensibilidade do harness, não a conformidade final do legado.
