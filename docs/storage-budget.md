@@ -27,3 +27,12 @@ Os backups de dependências foram conferidos contra os locks, mas a restauraçã
 8. Não compactar, resetar ou desregistrar discos virtuais sem autorização explícita. A restauração WSL usou apenas desligamento/reinício da VM, sem apagar ou reconstruir o disco.
 
 O checkpoint final deve incluir limpeza seletiva dos recursos descartáveis autorizados e declarar o que permanece, incluindo bancos persistentes e qualquer limpeza bloqueada por permissões.
+## Fronteira W2 — 06/12/2026
+
+W2 integrada em `30cd136dfe8687e6ac1e73f5a253817a704978c9`, com regressão pós-merge completa. Evidência externa: ../balcao-w2-evidence-20261205/storage-W2-boundary.json, storage-windows-bound-W2.json, post-merge/storage.log e owned-image-cleanup/.
+
+Filesystem Linux após limpeza: 8.588.742.656 bytes; incremento desde o início 4.993.327.104. O bound Windows usa 545.727.433 do snapshot completo anterior **mais** 19.339.387 de arquivos atuais fora das dependências; backups/instalações Windows não foram modificados. Essa soma deliberadamente dupla conta arquivos antigos: 565.066.820 bytes. Incremento combinado conservador: 5.020.450.482 bytes (4,676 GiB), abaixo de 10 GiB. O coletor recursivo inicial lento foi interrompido somente no processo próprio, registrado como incompleto; o bound final usa rg sem seguir dependências Linux e terminou sem erro.
+
+O aumento >2GiB entre fronteiras foi investigado nos logs Docker/buildctl: bases versionadas, um builder/cache próprio, uma imagem atual compartilhada e volumes sintéticos/persistentes de teste. A imagem obsoleta 2e9ff241, sem containers, foi removida seletivamente após comprovar histórico/ownership; a redução observada no filesystem foi de 721.301.504 bytes. A imagem atual 8535fb4b continuou utilizável em verificação sem pull/rede. Três worktrees descartáveis foram removidas após preservação/ancestralidade/idle checks. Não se apagou banco ou anexo.
+
+VHD observado: 10.472.128.512 bytes; crescimento conhecido de 3.920.625.664 desde a medição anterior ao provisionamento W2. O tamanho anterior à restauração inicial continua desconhecido. Não somar VHD e dados internos; não foi feita manutenção do disco virtual. A revisão automática bloqueou a remoção de dois clones A descartáveis (blocked by policy), além do bloqueio anterior dos backups. Foram retidos, sem contorno, e continuam dentro do orçamento. Primeira copy-a, bases, imagem atual, dependências e cache serão reaproveitados em W3.

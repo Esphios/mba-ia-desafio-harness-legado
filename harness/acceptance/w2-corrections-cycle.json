@@ -1,0 +1,9 @@
+{
+  "spec_paths": ["docs/specs/w2-corrections.md", "docs/specs/w1-harness.md", "docs/specs/w1-corrections-20261205.md", "docs/specs/w1-g11-20261205.md", "docs/specs/w2-runtime.md"],
+  "test_paths": ["harness/acceptance/w2-corrections.test.mjs", "harness/acceptance/w1-gates.test.mjs", "harness/acceptance/w1-corrections.test.mjs", "harness/acceptance/w1-g11.test.mjs", "harness/acceptance/w2-runtime.test.mjs"],
+  "support_paths": ["harness/acceptance/w2-corrections-support.mjs", "harness/acceptance/w2-lock-barriers.mjs", "harness/acceptance/w1-fixtures.mjs", "harness/acceptance/w1-cycle.json", "harness/acceptance/w1-corrections-cycle.json", "harness/acceptance/w1-g11-cycle.json", "harness/acceptance/w2-support.mjs", "harness/acceptance/w2-browser.mjs", "harness/acceptance/w2-cycle.json"],
+  "command": ["node", "--test", "--test-concurrency=1", "harness/acceptance/w2-corrections.test.mjs"],
+  "red_exit_codes": [1],
+  "red_pattern": "AssertionError \\[ERR_ASSERTION\\]: W2-C02: stale observation must not steal an active owner lock",
+  "timeout_seconds": 1400
+}

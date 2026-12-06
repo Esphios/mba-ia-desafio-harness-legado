@@ -37,23 +37,23 @@
       "scope": "W0; does not authorize W1"
     }
   },
-  "current_wave": "W2",
-  "next_task": "W2-01: reviewed runtime RPI/SDD and acceptance freeze; then RED and isolated up/down/seed implementation",
+  "current_wave": "W3",
+  "next_task": "W3 review RPI/SDD3f5c8de and executable capture/tests protocol; capture real missing-file Golden before final test freeze, then architectural RED and API refactoring",
   "waves": {
     "W0": "complete",
     "W1": "complete",
-    "W2": "ready",
-    "W3": "blocked",
+    "W2": "complete",
+    "W3": "in_progress",
     "W4": "blocked",
     "W5": "blocked",
     "W6": "blocked"
   },
-  "incidents": 8,
-  "runtime_validation": "original_and_upstream_passed; cleanup_complete; future_waves_unverified",
+  "incidents": 11,
+  "runtime_validation": "W2 acceptance and post-merge runtime/blackbox/browser/regression passed; W3-W6 final application/evaluator validation pending",
   "test_first_readiness": {
     "characterization": "executable_green",
     "gate_cli": "available",
-    "acceptance_cycles": "W1_spec_and_acceptance_reviewed_and_frozen",
+    "acceptance_cycles": "W1/W2 reviewed and frozen; genuine RED/GREEN/verify complete; W3 specification preparation",
     "red_green_executed": true
   },
   "units": {
@@ -119,6 +119,87 @@
         "protected_diff": "unchanged",
         "evidence": "../balcao-w1-evidence-20261130/recovery-20261205/post-merge"
       }
+    },
+    "W2": {
+      "owner": "w1_implementer (reused persistent agent)",
+      "worktree": "../balcao-w1-native (reused, W1 ref preserved)",
+      "branch": "wave/w2-runtime",
+      "scope": "Compose/shared image/up-down/seed/config and CORS interface; no business refactoring",
+      "evidence": "../balcao-w2-evidence-20261205",
+      "status": "complete",
+      "tests_sha": "d72b3267f6e7841b1d873e73f71aa8ae0ecfd6fe",
+      "review_evidence": "../balcao-w2-evidence-20261205/review-tests/d72b326-review.txt",
+      "frozen_sha256": {
+        "docs/specs/w2-runtime.md": "704f706c70d799601611cb62e9f620c9b62eb4eaabf36e32adf54b30151c0842",
+        "harness/acceptance/w2-runtime.test.mjs": "4f18864e394eddb0e76e0d02157d5de9dabb0ec08b38517866f3bf05a6a831f4",
+        "harness/acceptance/w2-support.mjs": "1e9505f46d34c7402fa6f82a689da869c61fb8dc7bd748e514c468fd69f841c9",
+        "harness/acceptance/w2-browser.mjs": "efd2e6b82fad2b07b01cf78ee0ce00da4d8af964a3bbfb64934ca139d9f7142c",
+        "harness/acceptance/w2-cycle.json": "1862ae3fa20bedfc123f505dce863ce914e510fae85ec93fccd1bd8c3f3d2ca9"
+      },
+      "approval_basis": "Approved baseline and autonomous W2-W6 user authorization; independent test review PASS before RED",
+      "base_sha": "4f1ad3e65b9d96055ac9cff5c2c0e2cc10f756f6",
+      "test_review": "pass",
+      "red_evidence": "../balcao-w2-evidence-20261205/cycle-01/red.json",
+      "red_semantics": "exit1 exact W2-A01 missing startup assertion; 0 passed/1 failed/0 skipped; no infrastructure or resources created",
+      "candidate_review": "pass",
+      "candidate_sha": "aae3a1b9e28fc9e68ac750242f770ce68002b678",
+      "candidate_findings": [],
+      "green_attempt_status": "failed A06 upstream Git CRLF metadata; source bytes matched official blobs; local Git normalization fixed; no green.json",
+      "green_attempt": "../balcao-w2-evidence-20261205/cycle-01/green.log",
+      "candidate_review_evidence": "../balcao-w2-evidence-20261205/review-candidate-aae3a1b/aae3a1b-review.txt",
+      "supplementary_cycle": {
+        "base_sha": "c278e22d3b4f94085d4a61029ab65559792f6987",
+        "tests_sha": "67122045f9367fbac26d40b7b8df87c99e1862b8",
+        "status": "red_green_verify_passed_and_independently_approved",
+        "review_evidence": "../balcao-w2-evidence-20261205/review-supplementary-tests/6712204-review.txt",
+        "frozen_sha256": {
+          "docs/specs/w2-corrections.md": "12dd4129ebceec5c591426ac3fb8255502d7176252e90a354b2db4a2aa909aaf",
+          "harness/acceptance/w2-corrections.test.mjs": "e31c48b2271a6ee7a5752ac2025f2915d69aa94865501588b55e5e0273af88a0",
+          "harness/acceptance/w2-corrections-support.mjs": "3aa74c2dfd4a4cda19cbd5858d749701d1af934171bdb41dbfaaf5cb36316967",
+          "harness/acceptance/w2-lock-barriers.mjs": "4f637e052b05b549f264a7cb4c31fa1ecb2e2a06dbc94389878d7c4680f58dd2",
+          "harness/acceptance/w2-corrections-cycle.json": "de171b3a6facd9b507f9e1bc1e7b9bf34cafeea69a3cbc19c34215f3cee6d3a6"
+        },
+        "manifest_protected_files": 20,
+        "scope": "R1 nested imported sources; R2 real stale-lock interleaving; R3 host/target dependency readiness",
+        "red_evidence": "../balcao-w2-evidence-20261205/corrections-cycle-01/red.json",
+        "red_semantics": "8 total/1 pass/7 failures including parents/0 skips; R2 stolen lock with real live A; R1 nested API+web hashes unchanged; R3 incorrect selection against working Docker/complete-host controls",
+        "candidate_sha": "aae3a1b9e28fc9e68ac750242f770ce68002b678",
+        "green_evidence": "../balcao-w2-evidence-20261205/corrections-cycle-01/green.json"
+      },
+      "full_acceptance_retry": {
+        "red_sha": "d72b3267f6e7841b1d873e73f71aa8ae0ecfd6fe",
+        "evidence": "../balcao-w2-evidence-20261205/cycle-02/red.json",
+        "reason": "Original functional RED reproduced in existing reviewer checkout for a fresh GREEN folder; failed cycle-01 preserved",
+        "green_evidence": "../balcao-w2-evidence-20261205/cycle-02/green.json"
+      },
+      "rejected_candidate": {
+        "sha": "2e4d53911ad65aa938d6bee366809b1215ade2d5",
+        "review": "../balcao-w2-evidence-20261205/review-candidate-2e4d539",
+        "findings": [
+          "R1 imported nested dist sources omitted from restart hash: reproduced",
+          "R2 stale-owner reclaim can rename a newly active lock: static interleaving, not yet reproduced",
+          "R3 host launcher ignores --root dependency readiness: reproduced"
+        ]
+      },
+      "independent_approval": "pass",
+      "blocking_findings": [],
+      "checkpoint": "docs/specs/w2-checkpoint.md",
+      "evidence_index": "docs/specs/w2-evidence-index.json",
+      "post_merge_evidence": "../balcao-w2-evidence-20261205/post-merge",
+      "integration_sha": "30cd136dfe8687e6ac1e73f5a253817a704978c9",
+      "post_merge_results": "runtime10/10; corrections8/8; canonical84/84; api33/33; official blackbox51/51 per API; no skips",
+      "green_evidence": "../balcao-w2-evidence-20261205/cycle-02/green.json"
+    },
+    "W3": {
+      "status": "specification_review_and_test_preparation",
+      "source_base_sha": "30cd136dfe8687e6ac1e73f5a253817a704978c9",
+      "spec_sha": "3f5c8de4f5392b4f2c1b31592aad770dca7d4d5e",
+      "owner": "w1_implementer (reused persistent agent)",
+      "worktree": "../balcao-w1-native (reused)",
+      "branch": "wave/w3-api",
+      "scope": "Pure HTTP/services/domain/repositories and G1-G8/config/frontend consumers; no features or HTTP contract changes",
+      "preconditions": "W2 post-merge complete; reviewed test/capture protocol and frozen assertions still required before RED/implementation",
+      "evidence": "../balcao-w3-evidence-20261206"
     }
   },
   "storage_policy": {
@@ -134,13 +215,13 @@
     "docker_inventory_before_provisioning": "docker system df -v",
     "preserve": "required evidence/commits; remove owned disposable fixtures only after preservation",
     "report": "docs/storage-budget.md",
-    "last_measurement": "../balcao-w1-evidence-20261130/recovery-20261205/storage-after-runtime-restore.log",
+    "last_measurement": "../balcao-w2-evidence-20261205/storage-W2-boundary.json",
     "virtual_disk_checkpoint": {
       "scope": "Ubuntu ext4.vhdx; first physical-file observation after restore, earlier physical size unknown",
       "bytes": 6338641920,
       "no_compaction_reset_unregister_authorized": true
     },
-    "cleanup_blocked": "Automatic approval review rejected removal of old dependency backups; retained and counted",
+    "cleanup_blocked": "Automatic approval review rejected old dependency backups and two obsolete W2 clone fixtures; retained, counted, no alternate deletion attempted",
     "w1_boundary": {
       "windows_logical_bytes": 545727433,
       "windows_growth_bytes": 7783991,
@@ -150,6 +231,24 @@
       "vhd_growth_since_first_observation_bytes": 179306496,
       "docker_images_containers_volumes_cache": "empty",
       "evidence": "../balcao-w1-evidence-20261130/recovery-20261205/post-merge/storage.log"
+    },
+    "safely_reclaimed_after_w1": [
+      "Unused owned Windows worktree ../balcao-w1 removed via git worktree remove after clean/ignored inventory and merged ancestry checks; W1 native implementation and independent reviewer retained"
+    ],
+    "w2_boundary": {
+      "linux_filesystem_used_bytes": 8588742656,
+      "additional_linux_bytes_since_initial": 4993327104,
+      "windows_conservative_upper_bound": 565066820,
+      "additional_combined_upper_bound_bytes": 5020450482,
+      "additional_combined_upper_bound_gib": 4.676,
+      "ubuntu_vhd_file_bytes": 10472128512,
+      "vhd_growth_since_W2_preprovision_bytes": 3920625664,
+      "vhd_initial_pre_restore": "unknown",
+      "observed_filesystem_reclaimed_bytes": 721301504,
+      "reclaimed": "Owned obsolete image2e9ff241, no containers using it; current image8535 validated without pull/network",
+      "retained": "Current shared image/bases/builder cache; persistent databases/uploads; first copyA for W3 reuse; two obsolete cloneA fixtures and dependency backups whose deletion was denied",
+      "evidence": "../balcao-w2-evidence-20261205/storage-W2-boundary.json",
+      "safely_removed_worktrees": 3
     }
   },
   "continuation_authorization": {
