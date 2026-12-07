@@ -1,13 +1,14 @@
 import fs from 'fs'
 import path from 'path'
 import crypto from 'crypto'
-import type { Request } from 'express'
-import { HttpError } from '../http/errors'
+import { DomainError } from '../domain/errors'
 import { CurrentUser } from '../domain/ticket'
-import { AttachmentRepository } from '../repositories/attachment-repository'
+import { AttachmentRepository } from '../domain/ports'
 import { TicketService } from './ticket-service'
+import type { UploadFile } from '../domain/models'
+import { getUploadDirectory } from '../config/application'
 
-const uploadDir = process.env.UPLOAD_DIR || '/tmp/balcao/uploads'
+const uploadDir = getUploadDirectory()
 
 const MAX_SIZE = 5 * 1024 * 1024
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'application/pdf', 'text/plain']
@@ -18,44 +19,42 @@ export class AttachmentService {
     private tickets: TicketService,
   ) {}
 
-  async upload(req: Request, ticketId: string) {
-    const user: CurrentUser = (req as any).user
+  async upload(user: CurrentUser, ticketId: string, file: UploadFile | undefined) {
     await this.tickets.getById(user, ticketId)
 
-    const file = req.file
     if (!file) {
-      throw new HttpError(422, 'validation_error', 'Envie o arquivo no campo file')
+      throw new DomainError('validation_error', 'Envie o arquivo no campo file')
     }
-    if (file.size > MAX_SIZE) {
-      throw new HttpError(413, 'file_too_large', 'O arquivo pode ter no máximo 5 MB')
+    if (file.sizeBytes > MAX_SIZE) {
+      throw new DomainError('file_too_large', 'O arquivo pode ter no máximo 5 MB')
     }
-    if (!ALLOWED_TYPES.includes(file.mimetype)) {
-      throw new HttpError(415, 'unsupported_type', 'Tipo de arquivo não suportado')
+    if (!ALLOWED_TYPES.includes(file.mimeType)) {
+      throw new DomainError('unsupported_type', 'Tipo de arquivo não suportado')
     }
 
     fs.mkdirSync(uploadDir, { recursive: true })
-    const storedName = crypto.randomUUID() + path.extname(file.originalname)
-    fs.writeFileSync(path.join(uploadDir, storedName), file.buffer)
+    const storedName = crypto.randomUUID() + path.extname(file.originalName)
+    fs.writeFileSync(path.join(uploadDir, storedName), file.bytes)
 
     return this.attachments.create({
       ticketId,
       uploaderId: user.id,
-      originalName: file.originalname,
+      originalName: file.originalName,
       storedName,
-      mimeType: file.mimetype,
-      sizeBytes: file.size,
+      mimeType: file.mimeType,
+      sizeBytes: file.sizeBytes,
     })
   }
 
   async getForDownload(user: CurrentUser, attachmentId: string) {
     const attachment = await this.attachments.findById(attachmentId)
     if (!attachment) {
-      throw new HttpError(404, 'not_found', 'Anexo não encontrado')
+      throw new DomainError('not_found', 'Anexo não encontrado')
     }
     try {
       await this.tickets.getById(user, attachment.ticketId)
-    } catch (err) {
-      throw new HttpError(404, 'not_found', 'Anexo não encontrado')
+    } catch {
+      throw new DomainError('not_found', 'Anexo não encontrado')
     }
     return { attachment, filePath: path.join(uploadDir, attachment.storedName) }
   }

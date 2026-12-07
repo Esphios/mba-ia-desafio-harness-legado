@@ -27,6 +27,12 @@ Os backups de dependências foram conferidos contra os locks, mas a restauraçã
 8. Não compactar, resetar ou desregistrar discos virtuais sem autorização explícita. A restauração WSL usou apenas desligamento/reinício da VM, sem apagar ou reconstruir o disco.
 
 O checkpoint final deve incluir limpeza seletiva dos recursos descartáveis autorizados e declarar o que permanece, incluindo bancos persistentes e qualquer limpeza bloqueada por permissões.
+
+## Fronteira W3 — 06/12/2026
+
+Material 9058dd9 aprovado independentemente, integrado e regressionado em df50cad. Incremento combinado conservador: 5.849.763.761 bytes (**5.448 GiB**); diferença sobre W2: 829.313.279 bytes, abaixo de 2 GiB. Filesystem Linux usado: 9.387.851.776 bytes. Bound Windows: 595.270.979 bytes, somando ao snapshot completo anterior os arquivos atuais fora de dependências e uma margem adicional com todos os arquivos W3 e todos os arquivos versionados do coordenador novamente. A dupla contagem é deliberada; dependências/backups Windows permaneceram imutáveis.
+
+VHD observado: 10.681.843.712 bytes; tamanho anterior à restauração inicial continua desconhecido. Não somar backing do VHD e dados internos. Nenhuma manutenção de disco virtual, imagem nova ou instalação de dependências em W3. Os mesmos dois runtimes, browser, imagens e cache foram reutilizados; cleanup removeu somente containers/redes temporários próprios, preservando bancos/uploads e recursos cuja exclusão foi recusada. Evidência: ../balcao-w3-evidence-20261206/storage-W3-boundary.json e storage-windows-W3.json. Próxima medição obrigatória na fronteira W4 e antes de qualquer provisionamento necessário.
 ## Fronteira W2 — 06/12/2026
 
 W2 integrada em `30cd136dfe8687e6ac1e73f5a253817a704978c9`, com regressão pós-merge completa. Evidência externa: ../balcao-w2-evidence-20261205/storage-W2-boundary.json, storage-windows-bound-W2.json, post-merge/storage.log e owned-image-cleanup/.
