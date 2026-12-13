@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-12-12T16:04:23.5584769Z",
+  "project_non_dependency_files": 4008,
+  "project_non_dependency_bytes": 10090459,
+  "linux_used_bytes": 9389793280,
+  "windows_conservative_bound": 595270979,
+  "additional_conservative_bytes": 5851705265,
+  "additional_gib": 5.449825213290751,
+  "method": "Same prior complete Windows snapshot plus current scoped nondependency files, including own submodule Git metadata; retain larger prior conservative bound; immutable Windows dependency backups unchanged; no VHD double count",
+  "docker": "Existing four images, builder only and seven retained volumes observed; no new image/build/pull",
+  "reclaimed": "Nothing deleted"
+}

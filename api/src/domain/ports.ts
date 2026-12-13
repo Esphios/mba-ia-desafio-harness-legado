@@ -16,7 +16,7 @@ export interface TicketRepository {
   list(filter: TicketFilter, page: number, pageSize: number): Promise<{ items: Ticket[]; total: number }>
   update(id: string, data: TicketUpdate): Promise<Ticket>
 }
-export type NewReply = Pick<Reply, 'ticketId' | 'authorId' | 'body'>
+type NewReply = Pick<Reply, 'ticketId' | 'authorId' | 'body'>
 export interface ReplyRepository { create(data: NewReply): Promise<Reply> }
 export type NewAttachment = Omit<Attachment, 'id' | 'createdAt'>
 export interface AttachmentRepository {
@@ -24,7 +24,7 @@ export interface AttachmentRepository {
   findById(id: string): Promise<Attachment | null>
 }
 export interface HealthRepository { check(): Promise<void> }
-export interface StatsRows {
+interface StatsRows {
   status: { value: TicketStatus; count: number }[]
   category: { value: TicketCategory | null; count: number }[]
   priority: { value: TicketPriority | null; count: number }[]

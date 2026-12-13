@@ -2,7 +2,7 @@ import { prisma } from './prisma'
 import type { ReplyRepository } from '../domain/ports'
 export type { ReplyRepository } from '../domain/ports'
 
-export class PrismaReplyRepository implements ReplyRepository {
+class PrismaReplyRepository implements ReplyRepository {
   create(data: { ticketId: string; authorId: string; body: string }) {
     return prisma.reply.create({
       data,

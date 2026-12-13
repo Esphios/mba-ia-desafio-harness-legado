@@ -1,5 +1,15 @@
 # Orçamento operacional de armazenamento
 
+## Fronteira W4 — 13/12/2026
+
+W4 integrada e regressionada em 3d15d2e. Imagem atual compartilhada d071c12e (recipe ef819ae2), bases anteriores e builder/cache reutilizados. Uma imagem nova foi construída; pós-merge foi cache hit. A imagem substituída 8535fb4b foi removida seletivamente após ownership/tag/ausência de containers e validação da atual; queda global observada de 926.203.904 bytes. Nenhum volume, banco, upload, base compartilhada ou recurso alheio foi removido.
+
+O aumento global do filesystem acima de 2 GiB foi investigado e inclui imagens e cache de Catraca, outro projeto no mesmo engine. O controle deixou de atribuir cegamente todo o delta global a Balcão: foram identificados 3.098.509.509 bytes de limite inferior de snapshots committed exclusivos de Catraca, sem interseção com os snapshots das imagens/bases/builder de Balcão, e 1.272.913.920 bytes alocados de blobs comprimidos alcançáveis somente pelos manifests de Catraca. A contagem de blobs usa du com arquivos de Balcão primeiro para não descontar hardlinks compartilhados; snapshots e blobs são armazenamentos físicos distintos. Todos os demais dados globais, inclusive não atribuídos, permanecem conservadoramente contados.
+
+Na observação registrada, filesystem global usado 17.789.644.800 bytes; baseline Linux 3.595.415.552; bound Windows 595.270.979 e baseline Windows 537.943.442. Limite superior adicional: 9.880.133.356 bytes (**9,202 GiB**), abaixo de 10 GiB. Não somar novamente o VHD. A investigação e os IDs/contadores estão em ../balcao-w4-evidence-20261206/storage-delta-investigation-20261213.json; mudanças externas posteriores exigem nova medição antes de provisionar. Recursos de Catraca foram apenas inspecionados. Sem prune global, compactação/reset/unregister ou contorno de exclusões negadas.
+
+W5 deve reutilizar a imagem atual sem alterar inputs de dependência desnecessariamente. Uma worktree Git pequena, ligada ao clone existente, é necessária para provar H04; isso não dispensa o clone limpo e as duas worktrees do fluxo oficial W6. A atribuição de recursos externos é controle operacional do coordenador, não novo requisito do produto ou dependência de testes portáveis.
+
 Autorização do usuário em 05/12/2026: meta de no máximo **10 GiB adicionais persistentes** sobre a medição inicial; investigar aumentos acima de **2 GiB** entre checkpoints. O orçamento não reduz nenhum aceite, isolamento, revisão ou fluxo do avaliador.
 
 ## Medições e limites de precisão
@@ -42,3 +52,5 @@ Filesystem Linux após limpeza: 8.588.742.656 bytes; incremento desde o início 
 O aumento >2GiB entre fronteiras foi investigado nos logs Docker/buildctl: bases versionadas, um builder/cache próprio, uma imagem atual compartilhada e volumes sintéticos/persistentes de teste. A imagem obsoleta 2e9ff241, sem containers, foi removida seletivamente após comprovar histórico/ownership; a redução observada no filesystem foi de 721.301.504 bytes. A imagem atual 8535fb4b continuou utilizável em verificação sem pull/rede. Três worktrees descartáveis foram removidas após preservação/ancestralidade/idle checks. Não se apagou banco ou anexo.
 
 VHD observado: 10.472.128.512 bytes; crescimento conhecido de 3.920.625.664 desde a medição anterior ao provisionamento W2. O tamanho anterior à restauração inicial continua desconhecido. Não somar VHD e dados internos; não foi feita manutenção do disco virtual. A revisão automática bloqueou a remoção de dois clones A descartáveis (blocked by policy), além do bloqueio anterior dos backups. Foram retidos, sem contorno, e continuam dentro do orçamento. Primeira copy-a, bases, imagem atual, dependências e cache serão reaproveitados em W3.
+
+Observação física em 13/12 no fechamento W4: `Ubuntu/ext4.vhdx` = 18.991.808.512 bytes. Backing compartilhado inclui Catraca e espaço já alocado; não somado ao uso do filesystem nem atribuído integralmente ao Balcão. Nenhuma compactação, reset ou unregister.

@@ -1,8 +1,7 @@
 import type { NewUser, UserRepository } from '../domain/ports'
-export type { NewUser, UserRepository } from '../domain/ports'
 import { prisma } from './prisma'
 
-export class PrismaUserRepository implements UserRepository {
+class PrismaUserRepository implements UserRepository {
   findById(id: string) {
     return prisma.user.findUnique({ where: { id } })
   }

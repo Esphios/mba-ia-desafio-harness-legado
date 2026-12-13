@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-12T16:05:10.537134+00:00",
+  "initial_head": "e515681c6173ac8e22b46f5ca3cadf052adc2c71",
+  "initial_git_state": "Detached fresh clone metadata dated Dec8; working files match approved W3 checkpoint except state/project-state.json",
+  "recovered_approved_main": "b69ddf45f660cff87be19a8401de71d1384733a3",
+  "method": "Fetched preserved shared-repository objects, fast-forwarded local main atomically, attached HEAD and restored index without rewriting coordinator working files",
+  "native_candidate": "1824f35af704e0ad7e160502012f4ca1c976bbf1",
+  "native_restoration": "checkout-index --all without force; only absent tracked files restored; node_modules links retained",
+  "native_clean": true,
+  "frozen_artifacts_verified": 38,
+  "verification": "Canonical Git blob SHA256 matches existing frozen W4 map; no acceptance suites rerun",
+  "w3_external_directory_present": false,
+  "w3_index_files": 228,
+  "w3_missing_indexed_files": 228,
+  "required_missing_golden": {
+    "path": "../balcao-w3-evidence-20261206/http-reference-golden.json",
+    "sha256": "8030f5e588ae784aff88302eafb4c5f143651728043a6c6f5a304e7b691c5b0b"
+  },
+  "w4_external_directory_present": false,
+  "missing_operational_package": "pinned-image-cycle-v2.json and its reviewed R1 test/observer/RPI files",
+  "last_recorded_r1_manifest": "1c31ac3d69e8b8b3df964a866b1e85b5161401ee365f2f9b19ceea803712f06f",
+  "last_r1_findings_from_conversation": "Only two existing negative fixtures remain: map mutable Node tag to installed Node ID; map divergent Postgres ref to another installed image. No helper implementation or runtime acceptance had started.",
+  "latest_original_coordinator_head_not_found_in_shared_repository": "59988ab60ae7c9a487b16d737d6f9b5cd3d6ce8a",
+  "historical_acceptance": "W0-W3 completion and W4 GREEN2/84/33 remain historical approved records; no historical logs or results recreated",
+  "storage": "docs/recovery-storage-20261212.json",
+  "resources_deleted": false,
+  "new_build_pull_or_dependency_install": false,
+  "initial_blocker": "Restore original missing external evidence/Golden and unapproved R1 files from backup before further test freeze/RED/runtime acceptance",
+  "status": "resolved_from_parent_global_stash",
+  "resolution": "docs/stash-recovery-20261212.json"
+}

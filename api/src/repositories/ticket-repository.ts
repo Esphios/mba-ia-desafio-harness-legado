@@ -2,7 +2,7 @@ import { prisma } from './prisma'
 import type { TicketFilter, TicketRepository, TicketUpdate } from '../domain/ports'
 export type { TicketFilter, TicketRepository, TicketUpdate } from '../domain/ports'
 
-export class PrismaTicketRepository implements TicketRepository {
+class PrismaTicketRepository implements TicketRepository {
   create(data: { title: string; description: string; customerId: string }) {
     return prisma.ticket.create({ data })
   }

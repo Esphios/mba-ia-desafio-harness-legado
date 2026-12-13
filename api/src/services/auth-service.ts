@@ -22,7 +22,7 @@ export const loginSchema = z.object({
   password: z.string(),
 })
 
-export function serializeUser(user: PublicUser) {
+function serializeUser(user: PublicUser) {
   return { id: user.id, name: user.name, email: user.email, role: user.role }
 }
 
