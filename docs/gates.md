@@ -1,25 +1,23 @@
 # Gates do harness
-W1 implementa o comando abaixo; as violações herdadas da aplicação ainda o fazem terminar com exit não zero. A prova de sensibilidade usa fixtures limpas, sem mascarar o legado. Resultados por SHA ficam no checkpoint do coordenador e nos logs externos; [decisões e limites da implementação](specs/w1-implementation.md).
 
-Preparação das ferramentas, a partir da raiz (Node >=22.13, Docker não necessário para unitários):
+Execute na raiz depois de preparar o ambiente com up. Gates usa as bibliotecas host quando completas ou a imagem já preparada, com a mesma semântica e fontes atuais; não instala nem reconstrói imagens.
 
 ```bash
-npm ci
-npm ci --prefix api
-npm ci --prefix web
-cd api && npx prisma generate
-cd ..
+bash scripts/up.sh
 bash scripts/gates.sh
-npm run test:harness
 ```
+
+Up instala automaticamente o hook versionado em .githooks/pre-commit para o Git da raiz canônica. Cada commit executa todos os gates; diagnósticos incluem ID, arquivo/dependência e mensagem real. Qualquer violação ou falha de infraestrutura impede o commit. O hook não usa perfis reduzidos, filtros ou bypass de ambiente. Em worktrees, o caminho relativo .githooks resolve na cópia em que Git executa o hook. Árvores sem Git e diretórios internos de um Git pai não alteram a configuração desse pai.
+
+Para desenvolvimento do próprio harness com bibliotecas host já preparadas, `npm run test:harness` executa a regressão de sensibilidade. A instalação manual dessas bibliotecas é opcional de engenharia, não requisito de subida.
 
 `test:harness` executa em série as três suítes explícitas: aceite original, correções de fronteiras/ambiente e contexto lexical de G11. Assim os suplementos permanecem regressão obrigatória com menor concorrência de ferramentas. A caracterização HTTP W0 tem [comando próprio](../harness/acceptance/README.md) e exige API_URL apontando para a API ativa.
 
 G1 TypeScript; G2 ESLint/typescript-eslint, zero warnings; G3 Vitest; G4–G9 análise AST/resolução Compiler API e ciclos Tarjan; G10 Knip, incluindo tipos/exports das entradas; G11 comentários de supressão; G12 endereços/storage locais fora config; G13 repository não depende de services/http. Regras G1–G10 preservam IDs e critérios do ENUNCIADO.md. G11 não conta entre as duas regras próprias.
 
-Uma linha final por violação no formato `G4 api/src/http/arquivo.ts`; dependência inclui nome, por exemplo `G10 api/package.json lodash`. Tudo é executado mesmo após falha. `--root <caminho absoluto>` usa a mesma semântica para uma árvore API/web descartável; não é modo reduzido. Não são aceitos parâmetros que desliguem regras.
+Uma linha final por violação no formato G4 seguido do caminho do arquivo; dependência inclui nome, por exemplo G10 api/package.json lodash. Tudo é executado mesmo após falha. `--root <caminho absoluto>` usa a mesma semântica para uma árvore API/web descartável; não é modo reduzido. Não são aceitos parâmetros que desliguem regras.
 
-Exemplos próprios versionados (usar checkout descartável, com ferramentas instaladas e árvore limpa):
+Exemplos próprios versionados (usar checkout descartável, com imagem preparada ou bibliotecas host completas e árvore limpa):
 
 ```bash
 git apply harness/examples/G12.patch
