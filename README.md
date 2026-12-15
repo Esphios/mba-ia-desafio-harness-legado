@@ -18,6 +18,16 @@ Reexecutar up é idempotente; após alterar fontes, reexecute para reiniciar API
 
 Up instala automaticamente core.hooksPath para .githooks no Git da própria raiz canônica, incluindo worktrees e submódulos. O pre-commit executa todos os gates e bloqueia commits com violações; não filtra regras. Uma árvore sem Git continua utilizável e não configura um repositório pai. A instalação é silenciosa para preservar a saída JSON.
 
+### Identidade Git para o hook
+
+O Git exige autor e committer para criar um commit e falha com código 128 antes de executar o hook se nenhuma identidade estiver configurada. Para verificar o hook (um commit com erro de tipo e outro com variável sem uso, que devem ser bloqueados), configure a identidade só neste repositório ou apenas para o comando, sem tocar na configuração global:
+
+```bash
+git config --local user.name avaliador && git config --local user.email avaliador@exemplo.com
+# ou, temporariamente, só para um comando:
+GIT_AUTHOR_NAME=avaliador GIT_AUTHOR_EMAIL=avaliador@exemplo.com GIT_COMMITTER_NAME=avaliador GIT_COMMITTER_EMAIL=avaliador@exemplo.com git commit -m teste-do-hook
+```
+
 ## Contas do seed
 
 | Papel | Email | Senha |

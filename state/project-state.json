@@ -38,7 +38,7 @@
     }
   },
   "current_wave": "W6",
-  "next_task": "W6: official full evaluation in a clean clone + second worktree per docs/specs/execution-plan.md; first storage/cache preflight (docs/storage-budget.md, reuse balcao-runtime image ef819ae2, no pull/build).",
+  "next_task": "Delivered. Remaining: none required. Optional: remove balcao-w6-eval/base-oficial (67 MB) and DB volumes of copias only on user instruction.",
   "waves": {
     "W0": "complete",
     "W1": "complete",
@@ -46,7 +46,7 @@
     "W3": "complete",
     "W4": "complete",
     "W5": "complete",
-    "W6": "blocked"
+    "W6": "complete"
   },
   "incidents": 11,
   "runtime_validation": "W0-W4 approved/integrated; W4 post-merge complete at3d15:2/84/33/51perAPI. W5 hooks/docs and W6 complete official evaluator still pending.",
@@ -504,6 +504,25 @@
       "post_merge_log": "../balcao-w5-evidence-20261213/post-merge-d56bf60/execution.log",
       "post_merge_evidence": "../balcao-w5-evidence-20261213/post-merge-d56bf60",
       "coordinator_integration": "fast-forward main 76f4f32 -> d56bf60 after verified EOL-only remediation of .gitattributes, README.md, docs/gates.md; originals backed up in ../balcao-w5-evidence-20261213/crlf-backup-coordinator (manifest.json sha256)"
+    },
+    "W6": {
+      "status": "complete",
+      "candidate_sha": "b588f61 (main; contains W5 merge d56bf60)",
+      "evaluator": "independent Sonnet reviewer, clean clone + worktree",
+      "evidence": "../balcao-w6-eval/evidence (PROGRESS.md + per-step logs)",
+      "results": "API-level PASS: up x2 idempotent, copia-b isolation (ports/DB/uploads), triage billing/urgent <=1s both copias, blackbox 51/51 on both, gates 0 violations, kit 19/19, own G1-G10 plantings 13/13 flagged with ID+file, G12/G13 patches fail gates, hook blocks type error and unused var, down/up preserve data, docs/incidents/fixed folders OK",
+      "gaps": [
+        "Browser-visible 'Em triagem' only observed on initial render (text shown before triage)",
+        "Hook outcome note: commits require a Git identity; documented in README"
+      ],
+      "storage": "df unchanged; docker volumes +~97MB; no image pulled/built; 0 leftover balcao containers",
+      "evaluated_sha": "b588f6179a6d143f90e6b7402509e4b3ee268712",
+      "ui_acceptance": "PASS via existing Windows Edge (msedge channel) + cached Playwright, headless, no installs: login both copias; ticket 'Fatura em dobro, urgente' showed 'Em triagem' then 'Financeiro / prioridade Urgente' in 4.7s; .txt attached via UI and found only in copia-a uploads; copia-b triaged own ticket in 3.1s; A ids absent in B (title-only UI count was confounded by earlier API-created same-title ticket in B, resolved by id comparison)",
+      "ui_evidence": "../balcao-w6-eval/evidence/ui (ui-flow.mjs, ui-result.json, 4 PNGs, isolation-by-id.json)",
+      "readme_identity_fix": "README documentation-only change (identity prerequisite) commits f69d4cc then 2594966 (first example broke frozen D01 command oracle, fixed)",
+      "final_delivery_code_sha": "25949669a42721305c64e37c19955e564bd798f9",
+      "final_delivery_regression": "w5-acceptance 4/4 exit 0 on 25949669 (evidence ../balcao-w5-evidence-20261213/final-25949669...); canonical 84/84 executed on f69d4cc (README-only delta to 2594966 not re-run); earlier full regression on d56bf60 and W6 official flow on b588f61 preserved",
+      "evaluator_cleanup": "copia-b worktree and branch removed after verifying clean/no unique commits; logs, manifests and reports preserved; DB volumes/uploads preserved"
     }
   },
   "storage_policy": {
