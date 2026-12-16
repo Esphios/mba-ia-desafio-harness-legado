@@ -1,0 +1,61 @@
+{
+  "spec_paths": [
+    "docs/specs/w5-docs-hooks.md",
+    "docs/specs/w4-cleanup.md",
+    "docs/specs/w3-api.md",
+    "docs/specs/w2-corrections.md",
+    "docs/specs/w1-harness.md",
+    "docs/specs/w1-corrections-20261205.md",
+    "docs/specs/w1-g11-20261205.md",
+    "docs/specs/w2-runtime.md"
+  ],
+  "test_paths": [
+    "harness/acceptance/w5-acceptance.test.mjs",
+    "harness/acceptance/w4-cleanup.test.mjs",
+    "harness/acceptance/w3-architecture.test.mjs",
+    "harness/acceptance/w3-ai.test.mjs",
+    "harness/acceptance/w3-http.test.mjs",
+    "harness/acceptance/w3-frontend.test.mjs",
+    "harness/acceptance/w2-corrections.test.mjs",
+    "harness/acceptance/w1-gates.test.mjs",
+    "harness/acceptance/w1-corrections.test.mjs",
+    "harness/acceptance/w1-g11.test.mjs",
+    "harness/acceptance/w2-runtime.test.mjs"
+  ],
+  "support_paths": [
+    "harness/acceptance/w5-oracles.mjs",
+    "harness/acceptance/w5-support.mjs",
+    "harness/acceptance/w3-gate-result.mjs",
+    "harness/acceptance/w3-runtime.mjs",
+    "harness/acceptance/w3-http-cases.mjs",
+    "harness/acceptance/w3-capture.mjs",
+    "harness/acceptance/w3-http-golden-ref.json",
+    "harness/acceptance/w3-unit-ledger.mjs",
+    "harness/acceptance/w3-unit-ledger.json",
+    "harness/acceptance/w3-browser.mjs",
+    "harness/acceptance/w3-ai-probe.mjs",
+    "harness/acceptance/w2-corrections-support.mjs",
+    "harness/acceptance/w2-lock-barriers.mjs",
+    "harness/acceptance/w1-fixtures.mjs",
+    "harness/acceptance/w1-cycle.json",
+    "harness/acceptance/w1-corrections-cycle.json",
+    "harness/acceptance/w1-g11-cycle.json",
+    "harness/acceptance/w2-support.mjs",
+    "harness/acceptance/w2-browser.mjs",
+    "harness/acceptance/w2-cycle.json",
+    "harness/acceptance/w2-corrections-cycle.json",
+    "harness/acceptance/w3-cycle.json",
+    "harness/acceptance/w4-cycle.json"
+  ],
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "harness/acceptance/w5-acceptance.test.mjs"
+  ],
+  "red_exit_codes": [
+    1
+  ],
+  "red_pattern": "AssertionError \\[ERR_ASSERTION\\]: W5-H01: up must install the project hook automatically",
+  "timeout_seconds": 1400
+}

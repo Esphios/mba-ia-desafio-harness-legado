@@ -1,0 +1,4 @@
+name = "critical"
+description = "Escalonamento por bloqueio comprovado; investigar causa sem reduzir requisitos."
+model_reasoning_effort = "high"
+developer_instructions = "Siga AGENTS.md e as skills pertinentes. Escalonamento por bloqueio comprovado; investigar causa sem reduzir requisitos."

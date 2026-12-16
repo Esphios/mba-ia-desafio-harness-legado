@@ -1,0 +1,4 @@
+name = "routine"
+description = "Tarefas mecânicas delimitadas; não alterar critérios."
+model_reasoning_effort = "low"
+developer_instructions = "Siga AGENTS.md e as skills pertinentes. Tarefas mecânicas delimitadas; não alterar critérios."

@@ -1,0 +1,9 @@
+{
+  "spec_paths": ["docs/specs/w2-runtime.md"],
+  "test_paths": ["harness/acceptance/w2-runtime.test.mjs"],
+  "support_paths": ["harness/acceptance/w2-support.mjs", "harness/acceptance/w2-browser.mjs"],
+  "command": ["node", "--test", "harness/acceptance/w2-runtime.test.mjs"],
+  "red_exit_codes": [1],
+  "red_pattern": "AssertionError \\[ERR_ASSERTION\\]: W2-A01: scripts/up\\.sh must provide the required clean-clone startup",
+  "timeout_seconds": 1900
+}

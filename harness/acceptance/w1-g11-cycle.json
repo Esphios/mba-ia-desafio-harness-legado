@@ -1,0 +1,9 @@
+{
+  "spec_paths": ["docs/specs/w1-harness.md", "docs/specs/w1-corrections-20261205.md", "docs/specs/w1-g11-20261205.md"],
+  "test_paths": ["harness/acceptance/w1-gates.test.mjs", "harness/acceptance/w1-corrections.test.mjs", "harness/acceptance/w1-g11.test.mjs"],
+  "support_paths": ["harness/acceptance/w1-fixtures.mjs", "harness/acceptance/w1-cycle.json", "harness/acceptance/w1-corrections-cycle.json"],
+  "command": ["node", "--test", "harness/acceptance/w1-g11.test.mjs"],
+  "red_exit_codes": [1],
+  "red_pattern": "AssertionError \\[ERR_ASSERTION\\]: W1-G11-INERT-TEMPLATE: expected zero G11 diagnostics in api/src/services/sum\\.ts",
+  "timeout_seconds": 420
+}

@@ -1,0 +1,262 @@
+{
+  "stash": "829742755e410c2242a360e48b17eca8d6c81d3b",
+  "untracked_tree": "5da1ab7cb326996c44eb0903bb197106cb423d6c",
+  "created": 602,
+  "existing_identical": 0,
+  "line_endings_restored_to_match_original_hashes": [
+    "desafios/balcao-w2-evidence-20261205/aae3a1b-frozen-proof.json",
+    "desafios/balcao-w2-evidence-20261205/aae3a1b-implementer-handoff.json",
+    "desafios/balcao-w2-evidence-20261205/browser-tools.json",
+    "desafios/balcao-w2-evidence-20261205/browser-windows-direct-preflight.log",
+    "desafios/balcao-w2-evidence-20261205/fixture-clone-cleanup-blocked.json",
+    "desafios/balcao-w2-evidence-20261205/integration.json",
+    "desafios/balcao-w2-evidence-20261205/storage-W2-boundary.json",
+    "desafios/balcao-w2-evidence-20261205/storage-host-after-build.json",
+    "desafios/balcao-w2-evidence-20261205/storage-host-after-review.json",
+    "desafios/balcao-w2-evidence-20261205/storage-host-bases.json",
+    "desafios/balcao-w2-evidence-20261205/storage-host-during-acceptance.json",
+    "desafios/balcao-w2-evidence-20261205/storage-windows-bound-W2.json",
+    "desafios/balcao-w2-evidence-20261205/storage-windows-bound-aae3a1b.json",
+    "desafios/balcao-w2-evidence-20261205/storage-windows-during-corrections-incomplete.json",
+    "desafios/balcao-w2-evidence-20261205/upstream-normalized-content-proof.json",
+    "desafios/balcao-w3-evidence-20261206/baseline-cleanup-check.log",
+    "desafios/balcao-w3-evidence-20261206/baseline-frontend-02.log",
+    "desafios/balcao-w3-evidence-20261206/baseline-regression-01.log",
+    "desafios/balcao-w3-evidence-20261206/candidate-9058-acceptance.log",
+    "desafios/balcao-w3-evidence-20261206/candidate-9058-cleanup-check.log",
+    "desafios/balcao-w3-evidence-20261206/candidate-9058-frozen-proof.log",
+    "desafios/balcao-w3-evidence-20261206/candidate-9058-upstream-01.log",
+    "desafios/balcao-w3-evidence-20261206/capture-01-diagnosis.log",
+    "desafios/balcao-w3-evidence-20261206/capture-01.log",
+    "desafios/balcao-w3-evidence-20261206/capture-02-cleanup-check.log",
+    "desafios/balcao-w3-evidence-20261206/capture-02.log",
+    "desafios/balcao-w3-evidence-20261206/capture-03-cleanup-check.log",
+    "desafios/balcao-w3-evidence-20261206/capture-03.log",
+    "desafios/balcao-w3-evidence-20261206/fixture-git-normalization.json",
+    "desafios/balcao-w3-evidence-20261206/fixture-source-preparation.json",
+    "desafios/balcao-w3-evidence-20261206/implementation-focus-01.log",
+    "desafios/balcao-w3-evidence-20261206/implementation-focus-02.log",
+    "desafios/balcao-w3-evidence-20261206/implementation-unit-focus-01.log",
+    "desafios/balcao-w3-evidence-20261206/pre-freeze-corrections-static.log",
+    "desafios/balcao-w3-evidence-20261206/protocol-static-01.log",
+    "desafios/balcao-w3-evidence-20261206/protocol-static-02.log",
+    "desafios/balcao-w3-evidence-20261206/review-candidate-9058dd9/windows-git-status-cleanup.log",
+    "desafios/balcao-w3-evidence-20261206/storage-windows-W3.json",
+    "desafios/balcao-w3-evidence-20261206/test-package-static-01.log",
+    "desafios/balcao-w3-evidence-20261206/test-package-static-02.log"
+  ],
+  "scope": "Only indexed W2/W3 evidence and W4 evidence; stash retained; no existing differing files overwritten",
+  "mixed_line_ending_files_recovered_by_original_sha256": [
+    "desafios/balcao-w2-evidence-20261205/review-candidate-2e4d539/2e4d539-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-2e4d539/final-integrity-and-hashes.log",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-2e4d539/static-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/aae3a1b-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/author-green-artifacts-audit.log",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/cleanup-confirmation.log",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/final-integrity-audit.log",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/pre-runtime-conditions.log",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/static-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/static-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/6712204-manifest-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/6712204-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/8652ef7-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/8652ef7-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/c278e22-spec-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/c278e22-spec-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-tests/23635a7-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-tests/23635a7-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-tests/4f1ad3e-spec-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-tests/4f1ad3e-spec-review.txt",
+    "desafios/balcao-w2-evidence-20261205/review-tests/d72b326-checks.log",
+    "desafios/balcao-w2-evidence-20261205/review-tests/d72b326-review.txt",
+    "desafios/balcao-w2-evidence-20261205/upstream-linux-readonly-diagnosis.md",
+    "desafios/balcao-w3-evidence-20261206/browser-reuse-02.json",
+    "desafios/balcao-w3-evidence-20261206/review-candidate-9058dd9/9058dd9-final-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-candidate-9058dd9/9058dd9-static-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-candidate-9058dd9/final-evidence-audit-02.log",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/1519638-protocol-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/3f5c8de-spec-checks.log",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/3f5c8de-spec-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-integrity.log",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-protocol-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-static-checks.sh",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-static-ledger-probe.mjs",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/71cf3aa-spec-delta.log",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/71cf3aa-spec-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/cd59d17-tests-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/dda69e6-final-freeze-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/dda69e6-golden-review.txt",
+    "desafios/balcao-w3-evidence-20261206/review-spec-tests/ecc5709-tests-review.txt"
+  ],
+  "remaining_integrity_mismatches": [],
+  "initial_line_ending_mismatches": [
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-2e4d539/2e4d539-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-2e4d539/final-integrity-and-hashes.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-2e4d539/static-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/aae3a1b-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/author-green-artifacts-audit.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/cleanup-confirmation.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/final-integrity-audit.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/pre-runtime-conditions.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/static-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-candidate-aae3a1b/static-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/6712204-manifest-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/6712204-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/8652ef7-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/8652ef7-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/c278e22-spec-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-supplementary-tests/c278e22-spec-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-tests/23635a7-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-tests/23635a7-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-tests/4f1ad3e-spec-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-tests/4f1ad3e-spec-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-tests/d72b326-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/review-tests/d72b326-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w2-evidence-20261205/upstream-linux-readonly-diagnosis.md",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/browser-reuse-02.json",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-candidate-9058dd9/9058dd9-final-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-candidate-9058dd9/9058dd9-static-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-candidate-9058dd9/final-evidence-audit-02.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/1519638-protocol-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/3f5c8de-spec-checks.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/3f5c8de-spec-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-integrity.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-protocol-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-static-checks.sh",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/424b57b-static-ledger-probe.mjs",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/71cf3aa-spec-delta.log",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/71cf3aa-spec-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/cd59d17-tests-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/dda69e6-final-freeze-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/dda69e6-golden-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    },
+    {
+      "path": "desafios/balcao-w3-evidence-20261206/review-spec-tests/ecc5709-tests-review.txt",
+      "reason": "stash bytes do not match indexed/protected digest"
+    }
+  ],
+  "failures": [],
+  "verified_indexed_files": {
+    "w2": 353,
+    "w3": 228
+  },
+  "protected_R1_packages": "Both original package digests and protected files exact",
+  "W4_RED_GREEN_logs": "Original JSON log hashes match",
+  "resolved_at": "2026-12-12T17:38:20.575216+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "reference_sha": "30cd136dfe8687e6ac1e73f5a253817a704978c9",
+  "golden_path": "../balcao-w3-evidence-20261206/http-reference-golden.json",
+  "golden_sha256": "8030f5e588ae784aff88302eafb4c5f143651728043a6c6f5a304e7b691c5b0b",
+  "status": "real-baseline-recorded-capture-03-awaiting-independent-final-freeze"
+}

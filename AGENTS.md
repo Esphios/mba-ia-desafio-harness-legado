@@ -1,0 +1,22 @@
+# Balcão: instruções para agentes
+- Fonte normativa: `ENUNCIADO.md`; preserve critérios, entradas, stack e contrato HTTP.
+- Estado: `state/project-state.json`; plano: `docs/specs/execution-plan.md`.
+- Requisitos e baseline: `docs/specs/requirements-matrix.md` e `docs/specs/baseline.md`.
+- Na raiz: `bash scripts/up.sh`; `bash scripts/gates.sh`; `bash scripts/down.sh`.
+- Up prepara dependências em Docker, informa URLs/identidades e instala pre-commit; down preserva banco e uploads.
+- Use Linux/macOS, Docker com Compose/Buildx, Git e Node LTS; detalhes em `README.md` e `docs/runtime.md`.
+- Seed admin: admin@balcao.dev / Admin@123.
+- Seed agente: agente@balcao.dev / Agente@123.
+- Seed cliente: cliente@balcao.dev / Cliente@123.
+- HTTP não importa Prisma/repositórios; serviços não importam Express, Multer ou HTTP.
+- Leitura de ambiente somente em config; OpenAI somente em integrations; web não importa API.
+- Preserve worker separado, IA fake padrão e dados; não crie features, CI ou deploy.
+- Arquitetura: `docs/architecture.md`; regras e exemplos: `docs/gates.md`; falhas reais: `docs/incidents.md`.
+- RPI/SDD e revisão antes de RED; congele os testes antes de implementar; GREEN e regressão obrigatórios.
+- Gate test-first: `python3 scripts/codex_opt_test_gate.py --help`; processo em `docs/codex-optimization/RETOMADA.md`.
+- Use skills pertinentes em `.agents/skills/`; leia somente o contexto necessário.
+- Não invente PASS/RED/incidentes; registre SHA, comandos, logs e bloqueios reais.
+- Um implementador persistente por unidade coesa; avaliação independente; máximo três agentes simultâneos.
+- Coordenador controla estado/merge; não delegue recursivamente nem avance wave sem autorização exigida.
+- Não altere oráculos congelados, blackbox oficial ou kit para acomodar a implementação.
+- Não faça push sem autorização; não publique segredos; não remova dados nem recursos de outras cópias.

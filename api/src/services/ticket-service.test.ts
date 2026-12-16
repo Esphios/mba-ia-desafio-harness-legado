@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { TicketService, formatTicketRef } from './ticket-service'
-import { HttpError } from '../http/errors'
+import { DomainError as HttpError } from '../domain/errors'
+import type { Reply } from '../domain/models'
 import { CurrentUser, Ticket } from '../domain/ticket'
 import { TicketFilter, TicketRepository, TicketUpdate } from '../repositories/ticket-repository'
 import { ReplyRepository } from '../repositories/reply-repository'
@@ -54,10 +55,10 @@ class FakeTicketRepository implements TicketRepository {
 }
 
 class FakeReplyRepository implements ReplyRepository {
-  items: any[] = []
+  items: Reply[] = []
 
   async create(data: { ticketId: string; authorId: string; body: string }) {
-    const reply = { id: `reply-${this.items.length + 1}`, ...data, createdAt: new Date() }
+    const reply = { id: `reply-${this.items.length + 1}`, ...data, createdAt: new Date(), author: { id: data.authorId, name: '', role: 'customer' as const } }
     this.items.push(reply)
     return reply
   }
@@ -70,10 +71,10 @@ const otherAgent: CurrentUser = { id: 'a2', role: 'agent' }
 const admin: CurrentUser = { id: 'adm', role: 'admin' }
 
 async function expectHttpError(promise: Promise<unknown>, status: number, code: string) {
-  const err: any = await promise.catch((e) => e)
+  const err: unknown = await promise.catch((e) => e)
   expect(err).toBeInstanceOf(HttpError)
-  expect(err.status).toBe(status)
-  expect(err.code).toBe(code)
+  expect(legacyError(err).status).toBe(status)
+  expect(legacyError(err).code).toBe(code)
 }
 
 describe('TicketService', () => {
@@ -183,3 +184,10 @@ describe('TicketService', () => {
     expect(formatTicketRef({ id: 'abcdef123456', title: 'Teste' })).toBe('#abcdef12 (Teste)')
   })
 })
+
+// Test-only projection: HTTP characterization independently fixes these statuses.
+function legacyError(error: unknown) {
+  if (!(error instanceof HttpError)) throw error
+  const statusByCode = { forbidden: 403, not_found: 404, invalid_transition: 409, validation_error: 422, file_too_large: 413, unsupported_type: 415 }
+  return { status: statusByCode[error.code as keyof typeof statusByCode], code: error.code }
+}

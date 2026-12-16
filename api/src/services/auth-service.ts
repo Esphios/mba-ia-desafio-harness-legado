@@ -1,9 +1,15 @@
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-import { UserRepository } from '../repositories/user-repository'
+import type { UserRepository } from '../domain/ports'
+import type { PublicUser } from '../domain/models'
+import { DomainError } from '../domain/errors'
 
-export class EmailTakenError extends Error {}
-export class InvalidCredentialsError extends Error {}
+export class EmailTakenError extends DomainError {
+  constructor(message: string) { super('email_taken', message) }
+}
+export class InvalidCredentialsError extends DomainError {
+  constructor(message: string) { super('invalid_credentials', message) }
+}
 
 export const registerSchema = z.object({
   name: z.string().trim().min(1, 'Nome é obrigatório'),
@@ -16,12 +22,18 @@ export const loginSchema = z.object({
   password: z.string(),
 })
 
-export function serializeUser(user: any) {
+function serializeUser(user: PublicUser) {
   return { id: user.id, name: user.name, email: user.email, role: user.role }
 }
 
 export class AuthService {
   constructor(private users: UserRepository) {}
+
+  async currentUser(id: string) {
+    const user = await this.users.findById(id)
+    if (!user) throw new DomainError('unauthorized', 'Usuário não encontrado')
+    return serializeUser(user)
+  }
 
   async register(input: z.infer<typeof registerSchema>) {
     const existing = await this.users.findByEmail(input.email)

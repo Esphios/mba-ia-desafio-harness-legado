@@ -1,0 +1,16 @@
+{
+  "name": "balcao-harness",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "gates": "node scripts/gates.mjs",
+    "test:harness": "node --test --test-concurrency=1 harness/acceptance/w1-gates.test.mjs harness/acceptance/w1-corrections.test.mjs harness/acceptance/w1-g11.test.mjs"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0",
+    "knip": "6.49.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "spec_paths": ["docs/specs/w1-harness.md", "docs/specs/w1-corrections-20261205.md"],
+  "test_paths": ["harness/acceptance/w1-gates.test.mjs", "harness/acceptance/w1-corrections.test.mjs"],
+  "support_paths": ["harness/acceptance/w1-fixtures.mjs", "harness/acceptance/w1-cycle.json"],
+  "command": ["node", "--test", "harness/acceptance/w1-corrections.test.mjs"],
+  "red_exit_codes": [1],
+  "red_pattern": "AssertionError \\[ERR_ASSERTION\\]: W1-CORR-G7-WEB: expected G7 web/src/correction-ai\\.ts",
+  "timeout_seconds": 360
+}
